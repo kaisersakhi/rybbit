@@ -1,24 +1,24 @@
 services:
-  caddy:
-    profiles: ["with-webserver"]
-    image: caddy:2.10.0
-    container_name: caddy
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp" # Needed for HTTP/3
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile # Mount Caddy config file
-      - caddy_data:/data # Mount persistent data volume for certs etc.
-      - caddy_config:/config # Mount persistent config volume
-    environment:
-      # Pass domain name for use in Caddyfile
-      # Email is configured via Caddyfile global options
-      - DOMAIN_NAME=${DOMAIN_NAME}
-    depends_on:
-      - backend
-      - client
+  # caddy:
+  #   profiles: ["with-webserver"]
+  #   image: caddy:2.10.0
+  #   container_name: caddy
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #     - "443:443/udp" # Needed for HTTP/3
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile # Mount Caddy config file
+  #     - caddy_data:/data # Mount persistent data volume for certs etc.
+  #     - caddy_config:/config # Mount persistent config volume
+  #   environment:
+  #     # Pass domain name for use in Caddyfile
+  #     # Email is configured via Caddyfile global options
+  #     - DOMAIN_NAME=${DOMAIN_NAME}
+  #   depends_on:
+  #     - backend
+  #     - client
 
   clickhouse:
     container_name: clickhouse
@@ -54,7 +54,7 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-frog}
       - POSTGRES_DB=${POSTGRES_DB:-analytics}
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - ./postgres-data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 3s
@@ -121,8 +121,8 @@ services:
 volumes:
   clickhouse-data:
   postgres-data:
-  caddy_data: # Persistent volume for Caddy's certificates and state
-  caddy_config: # Persistent volume for Caddy's configuration cache (optional but good practice)
+  # caddy_data: # Persistent volume for Caddy's certificates and state
+  # caddy_config: # Persistent volume for Caddy's configuration cache (optional but good practice)
 
 configs:
   clickhouse_network:
