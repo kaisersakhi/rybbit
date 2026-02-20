@@ -2,9 +2,8 @@ import { and, eq } from "drizzle-orm";
 import { FastifyReply, FastifyRequest } from "fastify";
 import { db } from "../../db/postgres/postgres.js";
 import { member, user } from "../../db/postgres/schema.js";
-
 import { randomBytes } from "crypto";
-import { getIsUserAdmin, getUserIsInOrg } from "../../lib/auth-utils.js";
+import { getIsUserAdmin } from "../../lib/auth-utils.js";
 
 function generateId(len = 32) {
   const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -17,30 +16,39 @@ function generateId(len = 32) {
 }
 
 interface AddUserToOrganization {
+  Params: {
+    organizationId: string;
+  };
   Body: {
     email: string;
     role: string;
-    organizationId: string;
   };
 }
 
 export async function addUserToOrganization(request: FastifyRequest<AddUserToOrganization>, reply: FastifyReply) {
   try {
-    const { email, role, organizationId } = request.body;
+    const { organizationId } = request.params;
+    const { email, role } = request.body;
+    const userId = request.user?.id;
 
-    const [userIsInOrg, isAdmin] = await Promise.all([
-      getUserIsInOrg(request, organizationId),
-      getIsUserAdmin(request),
-    ]);
+    const isAdmin = await getIsUserAdmin(request);
 
-    if (!isAdmin && (!userIsInOrg || (userIsInOrg.role !== "admin" && userIsInOrg.role !== "owner"))) {
-      return reply.status(401).send({ error: "Unauthorized" });
+    if (!isAdmin) {
+      if (!userId) {
+        return reply.status(401).send({ error: "Unauthorized" });
+      }
+      const userMembership = await db.query.member.findFirst({
+        where: and(eq(member.userId, userId), eq(member.organizationId, organizationId)),
+      });
+      if (!userMembership || (userMembership.role !== "admin" && userMembership.role !== "owner")) {
+        return reply.status(401).send({ error: "Unauthorized" });
+      }
     }
 
     // Validate input
-    if (!email || !role || !organizationId) {
+    if (!email || !role) {
       return reply.status(400).send({
-        error: "Missing required fields: email, role, and organizationId",
+        error: "Missing required fields: email and role",
       });
     }
 

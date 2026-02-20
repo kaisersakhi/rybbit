@@ -1,10 +1,12 @@
+import { BackgroundGrid } from "@/components/BackgroundGrid";
+import { CTASection } from "@/components/CTASection";
+import { DEFAULT_EVENT_LIMIT } from "@/lib/const";
 import { CheckCircle, CircleMinus } from "lucide-react";
 import { Tilt_Warp } from "next/font/google";
 import Image from "next/image";
 import React from "react";
 import { TrackedButton } from "../../../../components/TrackedButton";
 import { cn } from "../../../../lib/utils";
-import { DEFAULT_EVENT_LIMIT } from "../../../../lib/const";
 
 const tilt_wrap = Tilt_Warp({
   subsets: ["latin"],
@@ -37,32 +39,24 @@ export function ComparisonPage({ competitorName, sections, comparisonContent }: 
         <CircleMinus className="w-5 h-5 text-neutral-500" />
       );
     }
-    return <span className="text-neutral-300">{value}</span>;
+    return <span className="text-neutral-700 dark:text-neutral-300">{value}</span>;
   };
 
   return (
     <div className="flex flex-col items-center justify-center overflow-x-hidden pt-16 md:pt-24">
-      <div
-        className={cn(
-          "absolute inset-0 -top-32 md:-top-48",
-          "[background-size:40px_40px]",
-          "[background-image:linear-gradient(to_right,#262626_1px,transparent_1px),linear-gradient(to_bottom,#262626_1px,transparent_1px)]",
-          "[mask-image:linear-gradient(to_bottom,black,transparent_80%),linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]",
-          "[mask-composite:intersect]"
-        )}
-      />
+      <BackgroundGrid />
       <div className="relative flex flex-col py-8">
         {/* Grid background with fade */}
 
         <h1
           className={cn(
-            "relative z-10 text-4xl md:text-5xl lg:text-7xl font-medium  px-4 tracking-tight max-w-4xl text-center text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-100 to-gray-400",
+            "relative z-10 text-4xl md:text-5xl lg:text-7xl font-medium  px-4 tracking-tight max-w-4xl text-center text-transparent bg-clip-text bg-gradient-to-b from-neutral-900 via-neutral-700 to-neutral-500 dark:from-white dark:via-gray-100 dark:to-gray-400",
             tilt_wrap.className
           )}
         >
           Rybbit vs. {competitorName}
         </h1>
-        <h2 className="relative z-10 text-base md:text-xl pt-4 md:pt-6 px-4 tracking-tight max-w-4xl text-center text-neutral-300 font-light">
+        <h2 className="relative z-10 text-base md:text-xl pt-4 md:pt-6 px-4 tracking-tight max-w-4xl text-center text-neutral-600 dark:text-neutral-300 font-light">
           Compare the key features of Rybbit and {competitorName}.
         </h2>
 
@@ -77,17 +71,19 @@ export function ComparisonPage({ competitorName, sections, comparisonContent }: 
               Track your site
             </TrackedButton>
             <TrackedButton
-              href="https://demo.rybbit.com/21"
+              href="https://demo.rybbit.com/1"
               eventName="demo"
-              eventProps={{ location: "hero", button_text: "See live demo" }}
-              className="w-full sm:w-auto bg-neutral-800 hover:bg-neutral-700 text-white font-medium px-5 py-3 rounded-lg border border-neutral-600 transform hover:-translate-y-0.5 transition-all duration-200 hover:border-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-opacity-50 cursor-pointer"
+              target="_blank"
+              rel="noopener noreferrer"
+              eventProps={{ location: "hero", button_text: "Live demo" }}
+              className="w-full sm:w-auto bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-900 dark:text-white font-medium px-5 py-3 rounded-lg transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-opacity-50 cursor-pointer"
             >
-              See live demo
+              Live demo
             </TrackedButton>
           </div>
-          <p className="text-neutral-400 text-xs md:text-sm flex items-center justify-center gap-2 mt-6">
+          <p className="text-neutral-500 dark:text-neutral-400 text-xs md:text-sm flex items-center justify-center gap-2 mt-6">
             <CheckCircle className="w-3 h-3 md:w-4 md:h-4" />
-            First {DEFAULT_EVENT_LIMIT.toLocaleString()} pageviews/m are free. No credit card required.
+            30 day money-back guarantee. No credit card required.
           </p>
         </div>
       </div>
@@ -127,22 +123,28 @@ export function ComparisonPage({ competitorName, sections, comparisonContent }: 
       </div>
       {/* Comparison Table */}
       <section className="pb-12 pt-4 w-full max-w-5xl mx-auto px-4">
-        <div className="bg-neutral-900/40 p-2 rounded-3xl border border-neutral-800">
-          <div className="bg-neutral-900 backdrop-blur-sm rounded-2xl border border-neutral-800 overflow-hidden text-lg">
+        <div className="bg-neutral-200/40 dark:bg-neutral-900/40 p-2 rounded-3xl border border-neutral-300 dark:border-neutral-800">
+          <div className="bg-neutral-50 dark:bg-neutral-900 backdrop-blur-sm rounded-2xl border border-neutral-300 dark:border-neutral-800 overflow-hidden text-lg">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-neutral-800">
+                <tr className="border-b border-neutral-300 dark:border-neutral-800">
                   <th className="text-left p-6 w-2/5"></th>
                   <th className="text-center p-6">
                     <div className="flex flex-col items-center gap-2">
-                      <span className="text-white font-semibold">
-                        <Image src="/rybbit-text.svg" alt="Rybbit" width={100} height={27} />
+                      <span className="font-semibold">
+                        <Image
+                          src="/rybbit/horizontal_white.svg"
+                          alt="Rybbit"
+                          width={100}
+                          height={27}
+                          className="dark:invert-0 invert"
+                        />
                       </span>
                     </div>
                   </th>
                   <th className="text-center p-6">
                     <div className="flex flex-col items-center gap-2">
-                      <span className="text-white font-semibold">{competitorName}</span>
+                      <span className="font-semibold">{competitorName}</span>
                     </div>
                   </th>
                 </tr>
@@ -151,16 +153,22 @@ export function ComparisonPage({ competitorName, sections, comparisonContent }: 
                 {sections.map((section, sectionIndex) => (
                   <React.Fragment key={sectionIndex}>
                     <tr>
-                      <td colSpan={3} className="px-6 py-4 bg-neutral-900/70">
-                        <span className="text-neutral-400 text-sm font-medium">{section.title}</span>
+                      <td colSpan={3} className="px-6 py-4 bg-neutral-200/70 dark:bg-neutral-900/70">
+                        <span className="text-neutral-600 dark:text-neutral-400 text-sm font-medium">
+                          {section.title}
+                        </span>
                       </td>
                     </tr>
                     {section.features.map((feature, featureIndex) => (
                       <tr
                         key={`${sectionIndex}-${featureIndex}`}
-                        className={featureIndex < section.features.length - 1 ? "border-b border-neutral-800" : ""}
+                        className={
+                          featureIndex < section.features.length - 1
+                            ? "border-b border-neutral-300 dark:border-neutral-800"
+                            : ""
+                        }
                       >
-                        <td className="px-6 py-4 text-neutral-300 text-sm">{feature.name}</td>
+                        <td className="px-6 py-4 text-neutral-700 dark:text-neutral-300 text-sm">{feature.name}</td>
                         <td className="px-6 py-4 text-center text-sm">
                           <div className="flex justify-center">{renderFeatureValue(feature.rybbitValue)}</div>
                         </td>
@@ -183,37 +191,10 @@ export function ComparisonPage({ competitorName, sections, comparisonContent }: 
         </section>
       )}
 
-      <section className="py-12 md:py-20 w-full bg-gradient-to-b from-neutral-900 to-neutral-950">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="relative p-6 md:p-12 flex flex-col items-center justify-center text-center">
-            <div className="mb-6 md:mb-8">
-              <Image src="/rybbit-text.svg" alt="Rybbit" width={150} height={27} />
-            </div>
-            <h2 className="text-2xl md:text-4xl font-bold mb-4 md:mb-6">
-              It&apos;s time to switch to analytics that&apos;s made for you
-            </h2>
-            <p className="text-base md:text-xl text-neutral-300 mb-6 md:mb-10 max-w-3xl mx-auto font-light">
-              The first {DEFAULT_EVENT_LIMIT.toLocaleString()} events a month are free
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6 mb-6 md:mb-8 w-full sm:w-auto">
-              <TrackedButton
-                href="https://app.rybbit.io/signup"
-                eventName="signup"
-                eventProps={{ location: "bottom_cta", button_text: "Track your site for free" }}
-                className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white text-lg font-medium px-6 md:px-8 py-3 md:py-4 rounded-lg shadow-lg shadow-emerald-900/20 transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-opacity-50 cursor-pointer"
-              >
-                Track your site for free
-              </TrackedButton>
-            </div>
-
-            <p className="text-neutral-400 text-xs md:text-sm flex items-center justify-center gap-2">
-              <CheckCircle className="w-3 h-3 md:w-4 md:h-4" />
-              No credit card required
-            </p>
-          </div>
-        </div>
-      </section>
+      <CTASection
+        title="It's time to switch to analytics that's made for you"
+        eventLocation="comparison_bottom_cta"
+      />
     </div>
   );
 }

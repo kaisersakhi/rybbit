@@ -1,6 +1,7 @@
 "use client";
 
-import { PageTitleItem, useGetPageTitlesPaginated } from "@/api/analytics/useGetPageTitles";
+import { useGetPageTitlesPaginated } from "@/api/analytics/hooks/useGetPageTitles";
+import { PageTitleItem } from "@/api/analytics/endpoints";
 import { Pagination } from "@/components/pagination";
 import { useSetPageTitle } from "@/hooks/useSetPageTitle";
 import { useStore } from "@/lib/store";
@@ -22,7 +23,7 @@ export default function Pages() {
   });
   const [totalPages, setTotalPages] = useState(0);
 
-  useSetPageTitle("Rybbit · Pages");
+  useSetPageTitle("Pages");
 
   // Get page number (1-based) from pageIndex (0-based)
   const pageNumber = pagination.pageIndex + 1;

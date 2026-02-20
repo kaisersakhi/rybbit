@@ -1,13 +1,13 @@
 import { Shield } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { DateTime } from "luxon";
 import { Alert } from "../../ui/alert";
 import { Button } from "../../ui/button";
 import { Card, CardContent } from "../../ui/card";
 import { Progress } from "../../ui/progress";
 import { BACKEND_URL } from "../../../lib/const";
-import { getStripePrices } from "../../../lib/stripe";
+import { getPlanType, getStripePrices } from "../../../lib/stripe";
 import { formatDate } from "../../../lib/subscription/planUtils";
 import { useStripeSubscription } from "../../../lib/subscription/useStripeSubscription";
 import { UsageChart } from "../../UsageChart";
@@ -37,29 +37,44 @@ export function PaidPlan() {
 
   const stripePlan = getStripePrices().find(p => p.name === activeSubscription?.planName);
 
-  const isPro = activeSubscription?.planName?.startsWith("pro");
+  const planType = activeSubscription ? getPlanType(activeSubscription.planName) : null;
 
   const currentPlanDetails = activeSubscription
     ? {
-        id: isPro ? "pro" : "standard",
-        name: isPro ? "Pro" : "Standard",
-        price: `$${stripePlan?.price}`,
-        interval: stripePlan?.interval,
-        description: isPro ? "Premium features for professional teams" : "Advanced analytics for growing projects",
-        features: isPro
+      id: planType,
+      name: planType,
+      price: `$${stripePlan?.price}`,
+      interval: stripePlan?.interval,
+      description: planType === "Pro"
+        ? "Premium features for professional teams"
+        : planType === "Basic"
+          ? "Core analytics for personal projects"
+          : "Advanced analytics for growing projects",
+      features: planType === "Pro"
+        ? [
+          "5+ year data retention",
+          "Session replays",
+          "Unlimited team members",
+          "Unlimited websites",
+          "Priority support",
+        ]
+        : planType === "Basic"
           ? [
-              "5+ year data retention",
-              "Session replays",
-              "Unlimited team members",
-              "Unlimited websites",
-              "Priority support",
-            ]
-          : ["1 year data retention", "Standard support", "Core analytics features"],
-        color: isPro
-          ? "bg-gradient-to-br from-purple-50 to-indigo-100 dark:from-purple-800 dark:to-indigo-800"
-          : "bg-gradient-to-br from-green-50 to-emerald-100 dark:from-green-800 dark:to-emerald-800",
-        icon: <Shield className="h-5 w-5" />,
-      }
+            "1 website",
+            "1 team member",
+            "Web analytics dashboard",
+            "Goals & custom events",
+            "2 year data retention",
+            "Email support",
+          ]
+          : ["2 year data retention", "Up to 5 websites", "Up to 3 team members", "Email support"],
+      color: planType === "Pro"
+        ? "bg-linear-to-br from-purple-50 to-indigo-100 dark:from-purple-800 dark:to-indigo-800"
+        : planType === "Basic"
+          ? "bg-linear-to-br from-blue-50 to-sky-100 dark:from-blue-800 dark:to-sky-800"
+          : "bg-linear-to-br from-green-50 to-emerald-100 dark:from-green-800 dark:to-emerald-800",
+      icon: <Shield className="h-5 w-5" />,
+    }
     : null;
 
   const createPortalSession = async (flowType?: string) => {
@@ -145,12 +160,12 @@ export function PaidPlan() {
             <div className="flex justify-between items-start">
               <div className="space-y-1">
                 <p className="text-3xl font-bold">{currentPlanDetails?.name || activeSubscription.planName} </p>
-                <p className="text text-gray-300">
+                <p className="text text-neutral-600 dark:text-neutral-300">
                   {getFormattedPrice()} • {activeSubscription.eventLimit.toLocaleString()} events
                 </p>
                 {isAnnualPlan && (
                   <div className="mt-2 text-sm text-emerald-400">
-                    <p>You save by paying annually (2 months free)</p>
+                    <p>You save by paying annually (4 months free)</p>
                   </div>
                 )}
                 <p className="text-neutral-400 text-sm">{formatRenewalDate()}</p>

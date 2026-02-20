@@ -9,14 +9,14 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils";
 import { Time } from "./types";
 
-export function CustomDateRangePicker({ className, setTime }: { className?: string; setTime: (time: Time) => void }) {
+export function CustomDateRangePicker({ className, setTime, time }: { className?: string; setTime: (time: Time) => void; time: Time }) {
   const [date, setDate] = React.useState<DateRange | undefined>();
 
   return (
     <div className={cn("grid gap-2", className)}>
       <Popover>
         <PopoverTrigger asChild>
-          <Button id="date" variant={"ghost"} className={cn("justify-start text-left font-normal px-2")}>
+          <Button id="date" variant={"ghost"} className={cn("justify-start text-left font-normal px-2", !time.wellKnown && "bg-neutral-100 dark:bg-neutral-800 font-medium")}>
             Custom Range
           </Button>
         </PopoverTrigger>

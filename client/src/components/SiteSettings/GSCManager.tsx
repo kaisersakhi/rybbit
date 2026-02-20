@@ -1,34 +1,34 @@
 "use client";
 
-import { ExternalLink } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useGSCConnection, useConnectGSC, useDisconnectGSC } from "@/api/gsc/useGSCConnection";
-import { toast } from "sonner";
+import { useConnectGSC } from "@/api/gsc/hooks/useConnectGSC";
+import { useDisconnectGSC } from "@/api/gsc/hooks/useDisconnectGSC";
+import { useGetGSCConnection } from "@/api/gsc/hooks/useGetGSCConnection";
 import { ConfirmationModal } from "@/components/ConfirmationModal";
-import { useStore } from "@/lib/store";
-import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { SiGoogle } from "@icons-pack/react-simple-icons";
+import { ExternalLink } from "lucide-react";
+import { useEffect, useState } from "react";
+import { toast } from "@/components/ui/sonner";
+import { useQueryState, parseAsString } from "nuqs";
 
 interface GSCManagerProps {
   disabled?: boolean;
 }
 
 export function GSCManager({ disabled = false }: GSCManagerProps) {
-  const searchParams = useSearchParams();
-  const { data: connection, isLoading, refetch } = useGSCConnection();
+  const [gscStatus] = useQueryState("gsc", parseAsString);
+  const { data: connection, isLoading, refetch } = useGetGSCConnection();
   const { mutate: connect, isPending: isConnecting } = useConnectGSC();
   const { mutate: disconnect, isPending: isDisconnecting } = useDisconnectGSC();
   const [isDisconnectModalOpen, setIsDisconnectModalOpen] = useState(false);
 
   // Check for OAuth success/error in URL params
   useEffect(() => {
-    const gscStatus = searchParams.get("gsc");
     if (gscStatus === "success") {
       toast.success("Google Search Console connected successfully");
       refetch();
     }
-  }, [searchParams, refetch]);
+  }, [gscStatus, refetch]);
 
   const handleDisconnect = async () => {
     return new Promise((resolve, reject) => {

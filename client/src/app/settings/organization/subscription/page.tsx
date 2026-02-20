@@ -9,16 +9,25 @@ import { TrialPlan } from "../../../../components/subscription/TrialPlan";
 import { ExpiredTrialPlan } from "../../../../components/subscription/ExpiredTrialPlan";
 import { useSetPageTitle } from "../../../../hooks/useSetPageTitle";
 import { FreePlan } from "../../../../components/subscription/FreePlan";
+import { OverridePlan } from "../../../../components/subscription/OverridePlan";
 import { Building } from "lucide-react";
 import { authClient } from "@/lib/auth";
+import { useEffect } from "react";
 import { AppSumoPlan } from "../../../../components/subscription/AppSumoPlan";
 
 export default function OrganizationSubscriptionPage() {
-  useSetPageTitle("Rybbit · Organization Subscription");
+  useSetPageTitle("Organization Subscription");
   const { data: activeSubscription, isLoading: isLoadingSubscription } = useStripeSubscription();
 
   const { data: activeOrg, isPending } = authClient.useActiveOrganization();
   const { data: session } = authClient.useSession();
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("session_id") && session?.user?.email) {
+      window.rewardful?.("convert", { email: session.user.email });
+    }
+  }, [session?.user?.email]);
 
   // Check if the current user is an owner by looking at the members in the active organization
   const currentUserMember = activeOrg?.members?.find(member => member.userId === session?.user?.id);
@@ -66,6 +75,10 @@ export default function OrganizationSubscriptionPage() {
 
     if (activeSubscription.planName.startsWith("appsumo")) {
       return <AppSumoPlan />;
+    }
+
+    if (activeSubscription.isOverride) {
+      return <OverridePlan />;
     }
 
     return <PaidPlan />;

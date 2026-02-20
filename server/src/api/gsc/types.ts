@@ -14,18 +14,18 @@ export interface GSCResponse {
 
 export interface GetGSCDataRequest {
   Params: {
-    site: string;
+    siteId: string;
   };
   Querystring: {
-    startDate: string;
-    endDate: string;
+    start_date: string;
+    end_date: string;
     dimension: "query" | "page" | "country" | "device";
   };
 }
 
 export interface ConnectGSCRequest {
   Params: {
-    site: string;
+    siteId: string;
   };
 }
 
@@ -39,12 +39,12 @@ export interface GSCCallbackRequest {
 
 export interface DisconnectGSCRequest {
   Params: {
-    site: string;
+    siteId: string;
   };
 }
 
 export interface GetGSCStatusRequest {
   Params: {
-    site: string;
+    siteId: string;
   };
 }

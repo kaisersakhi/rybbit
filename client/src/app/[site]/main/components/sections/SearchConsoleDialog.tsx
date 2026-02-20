@@ -1,4 +1,9 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  ResponsiveDialog,
+  ResponsiveDialogContent,
+  ResponsiveDialogHeader,
+  ResponsiveDialogTitle,
+} from "@/components/ui/responsive-dialog";
 import { Input } from "@/components/ui/input";
 import {
   createColumnHelper,
@@ -11,7 +16,8 @@ import {
 import { useDebounce } from "@uidotdev/usehooks";
 import { ChevronDown, ChevronUp, Loader2, Search } from "lucide-react";
 import { ReactNode, useMemo, useState } from "react";
-import { GSCData, GSCDimension, useGSCData } from "../../../../../api/gsc/useGSCData";
+import { useGetGSCData } from "../../../../../api/gsc/hooks/useGetGSCData";
+import { GSCData, GSCDimension } from "../../../../../api/gsc/endpoints";
 import { cn } from "../../../../../lib/utils";
 
 interface SearchConsoleDialogProps {
@@ -25,7 +31,7 @@ interface SearchConsoleDialogProps {
 const columnHelper = createColumnHelper<GSCData>();
 
 export function SearchConsoleDialog({ title, dimension, renderName, expanded, close }: SearchConsoleDialogProps) {
-  const { data, isLoading } = useGSCData(dimension);
+  const { data, isLoading } = useGetGSCData(dimension);
 
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 200);
@@ -95,28 +101,28 @@ export function SearchConsoleDialog({ title, dimension, renderName, expanded, cl
 
   if (isLoading || !data) {
     return (
-      <Dialog open={expanded} onOpenChange={close}>
-        <DialogContent className="max-w-[1000px] w-[calc(100vw-2rem)] p-2 sm:p-4">
+      <ResponsiveDialog open={expanded} onOpenChange={close}>
+        <ResponsiveDialogContent className="max-w-[1000px] w-[calc(100vw-2rem)] p-2 sm:p-4 space-y-2">
           <div className="flex justify-center items-center h-40">
-            <Loader2 className="h-8 w-8 animate-spin text-neutral-400" />
+            <Loader2 className="h-8 w-8 animate-spin text-neutral-600 dark:text-neutral-400" />
           </div>
-        </DialogContent>
-      </Dialog>
+        </ResponsiveDialogContent>
+      </ResponsiveDialog>
     );
   }
 
   return (
-    <Dialog open={expanded} onOpenChange={close}>
-      <DialogContent className="max-w-[1000px] w-[calc(100vw-2rem)] p-2 sm:p-4">
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-        </DialogHeader>
+    <ResponsiveDialog open={expanded} onOpenChange={close}>
+      <ResponsiveDialogContent className="max-w-[1000px] w-[calc(100vw-2rem)] p-2 sm:p-4 space-y-2">
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>{title}</ResponsiveDialogTitle>
+        </ResponsiveDialogHeader>
         <div className="relative">
-          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-neutral-400" />
+          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-neutral-600 dark:text-neutral-400" />
           <Input
             type="text"
             placeholder={`Filter ${data.length} items...`}
-            className="pl-9 bg-neutral-900 border-neutral-700 text-xs"
+            className="pl-9 bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-700 text-xs"
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
           />
@@ -124,7 +130,7 @@ export function SearchConsoleDialog({ title, dimension, renderName, expanded, cl
         <div className="flex flex-col gap-2 overflow-x-auto">
           <div className="max-h-[80vh] overflow-y-auto">
             <table className="w-full text-xs text-left min-w-max">
-              <thead className="bg-neutral-900 text-neutral-400 sticky top-0 z-10">
+              <thead className="bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 sticky top-0 z-10">
                 {table.getHeaderGroups().map(headerGroup => (
                   <tr key={headerGroup.id}>
                     {headerGroup.headers.map((header, index) => (
@@ -157,8 +163,8 @@ export function SearchConsoleDialog({ title, dimension, renderName, expanded, cl
                     <tr
                       key={row.id}
                       className={cn(
-                        "border-b border-neutral-800 hover:bg-neutral-850",
-                        rowIndex % 2 === 0 ? "bg-neutral-900" : "bg-neutral-950"
+                        "border-b border-neutral-300 dark:border-neutral-800 hover:bg-neutral-150 dark:hover:bg-neutral-850",
+                        rowIndex % 2 === 0 ? "bg-white dark:bg-neutral-900" : "bg-neutral-50 dark:bg-neutral-950"
                       )}
                     >
                       {row.getVisibleCells().map((cell, cellIndex) => (
@@ -175,11 +181,11 @@ export function SearchConsoleDialog({ title, dimension, renderName, expanded, cl
             </table>
 
             {filteredData.length === 0 && (
-              <div className="py-8 text-center text-neutral-500 text-xs">No results found</div>
+              <div className="py-8 text-center text-neutral-500 dark:text-neutral-500 text-xs">No results found</div>
             )}
           </div>
         </div>
-      </DialogContent>
-    </Dialog>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
   );
 }

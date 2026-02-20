@@ -37,6 +37,21 @@ export async function getSubscriptionInner(organizationId: string) {
   const subscription = await getBestSubscription(organizationId, org.stripeCustomerId);
 
   // Format response based on subscription source
+  if (subscription.source === "override") {
+    return {
+      id: null,
+      planName: subscription.planName,
+      status: subscription.status,
+      currentPeriodEnd: getStartOfNextMonth(),
+      currentPeriodStart: getStartOfMonth(),
+      eventLimit: subscription.eventLimit,
+      monthlyEventCount: org.monthlyEventCount || 0,
+      interval: subscription.interval,
+      cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
+      isOverride: true,
+    };
+  }
+
   if (subscription.source === "appsumo") {
     return {
       id: null,
@@ -48,7 +63,6 @@ export async function getSubscriptionInner(organizationId: string) {
       monthlyEventCount: org.monthlyEventCount || 0,
       interval: subscription.interval,
       cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
-      isPro: false,
     };
   }
 
@@ -56,7 +70,6 @@ export async function getSubscriptionInner(organizationId: string) {
     return {
       id: subscription.subscriptionId,
       planName: subscription.planName,
-      isPro: subscription.isPro,
       status: subscription.status,
       createdAt: subscription.createdAt,
       currentPeriodStart: DateTime.fromISO(subscription.periodStart).toJSDate(),

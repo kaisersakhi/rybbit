@@ -1,6 +1,7 @@
 "use client";
 
-import { ErrorNameItem, useGetErrorNamesPaginated } from "@/api/analytics/errors/useGetErrorNames";
+import { useGetErrorNamesPaginated } from "@/api/analytics/hooks/errors/useGetErrorNames";
+import { ErrorNameItem } from "@/api/analytics/endpoints";
 import { Pagination } from "@/components/pagination";
 import { useSetPageTitle } from "@/hooks/useSetPageTitle";
 import { useStore } from "@/lib/store";
@@ -24,7 +25,7 @@ export default function Errors() {
   });
   const [totalPages, setTotalPages] = useState(0);
 
-  useSetPageTitle("Rybbit · Errors");
+  useSetPageTitle("Errors");
 
   // Get page number (1-based) from pageIndex (0-based)
   const pageNumber = pagination.pageIndex + 1;

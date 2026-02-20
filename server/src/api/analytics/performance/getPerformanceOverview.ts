@@ -1,8 +1,9 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { clickhouse } from "../../../db/clickhouse/clickhouse.js";
-import { getFilterStatement, getTimeStatement, processResults } from "../utils.js";
+import { getTimeStatement, processResults } from "../utils/utils.js";
 import { PerformanceOverviewMetrics } from "../types.js";
 import { FilterParams } from "@rybbit/shared";
+import { getFilterStatement } from "../utils/getFilterStatement.js";
 
 const getQuery = (params: FilterParams, siteId: number) => {
   const timeStatement = getTimeStatement(params);
@@ -40,13 +41,13 @@ const getQuery = (params: FilterParams, siteId: number) => {
 
 export interface PerformanceOverviewRequest {
   Params: {
-    site: string;
+    siteId: string;
   };
   Querystring: FilterParams;
 }
 
 export async function getPerformanceOverview(req: FastifyRequest<PerformanceOverviewRequest>, res: FastifyReply) {
-  const site = req.params.site;
+  const site = req.params.siteId;
 
   const query = getQuery(req.query, Number(site));
 

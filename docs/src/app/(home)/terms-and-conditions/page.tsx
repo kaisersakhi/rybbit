@@ -1,7 +1,15 @@
-export const metadata = {
+import { createMetadata, createOGImageUrl } from "@/lib/metadata";
+
+export const metadata = createMetadata({
   title: "Terms and Conditions",
   description: "Rybbit terms and conditions of service",
-};
+  openGraph: {
+    images: [createOGImageUrl("Terms and Conditions", "Rybbit terms and conditions of service")],
+  },
+  twitter: {
+    images: [createOGImageUrl("Terms and Conditions", "Rybbit terms and conditions of service")],
+  },
+});
 
 export default function TermsAndConditions() {
   return (
@@ -9,7 +17,9 @@ export default function TermsAndConditions() {
       <h1 className="text-3xl md:text-4xl font-bold mb-8">Terms and Conditions</h1>
 
       <div className="prose prose-invert max-w-none">
-        <p className="text-lg">Last updated: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+        <p className="text-lg">
+          Last updated: November 8, 2025
+        </p>
 
         <h2 className="text-2xl font-semibold mt-8 mb-4">Acceptance of Terms</h2>
         <p>
@@ -47,7 +57,7 @@ export default function TermsAndConditions() {
 
         <h2 className="text-2xl font-semibold mt-8 mb-4">Open Source License</h2>
         <p>
-          Rybbit is open-source software released under the MIT License. The self-hosted version is free to use, modify,
+          Rybbit is open-source software released under the AGPL 3.0 License. The self-hosted version is free to use, modify,
           and distribute according to the terms of that license. These Terms and Conditions apply specifically to the
           use of our cloud-hosted service and website.
         </p>
@@ -121,8 +131,8 @@ export default function TermsAndConditions() {
         <h2 className="text-2xl font-semibold mt-8 mb-4">Data and Privacy</h2>
         <h3 className="text-xl font-semibold mt-6 mb-3">Your Data Ownership</h3>
         <p>
-          You retain all rights to your website analytics data. We will never sell or share your site data to any
-          third parties. Your data is yours, and we act only as a processor of that data on your behalf.
+          You retain all rights to your website analytics data. We will never sell or share your site data to any third
+          parties. Your data is yours, and we act only as a processor of that data on your behalf.
         </p>
 
         <h3 className="text-xl font-semibold mt-6 mb-3">Privacy Commitment</h3>
@@ -138,14 +148,13 @@ export default function TermsAndConditions() {
 
         <h3 className="text-xl font-semibold mt-6 mb-3">Your Compliance Obligations</h3>
         <p>
-          You are responsible for ensuring your use of Rybbit complies with all applicable privacy laws and
-          regulations in your jurisdiction. You must obtain any necessary consents from your website visitors as
-          required by law.
+          You are responsible for ensuring your use of Rybbit complies with all applicable privacy laws and regulations
+          in your jurisdiction. You must obtain any necessary consents from your website visitors as required by law.
         </p>
 
         <h2 className="text-2xl font-semibold mt-8 mb-4">Intellectual Property</h2>
         <p>
-          The Rybbit name, logo, and branding are property of Rybbit. The open-source code is available under the MIT
+          The Rybbit name, logo, and branding are property of Rybbit. The open-source code is available under the AGPL 3.0
           License. All other content on this website, including text, graphics, and documentation, is protected by
           copyright and other intellectual property laws.
         </p>
@@ -214,8 +223,8 @@ export default function TermsAndConditions() {
         <h2 className="text-2xl font-semibold mt-8 mb-4">Contact Information</h2>
         <p>
           If you have any questions about these Terms and Conditions, please contact us at:
-          <a href="https://www.rybbit.io/contact" className="text-emerald-400 hover:text-emerald-300 ml-1">
-            hello@rybbit.io
+          <a href="https://www.rybbit.com/contact" className="text-emerald-400 hover:text-emerald-300 ml-1">
+            hello@rybbit.com
           </a>
         </p>
       </div>

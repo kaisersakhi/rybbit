@@ -1,34 +1,33 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import SqlString from "sqlstring";
 import { clickhouse } from "../../db/clickhouse/clickhouse.js";
-import { getIsUserAdmin } from "../../lib/auth-utils.js";
-import { processResults } from "../analytics/utils.js";
+import { processResults } from "../analytics/utils/utils.js";
 
 type ServiceEventCountResponse = {
   event_date: string;
   pageview_count: number;
   custom_event_count: number;
   performance_count: number;
+  outbound_count: number;
+  error_count: number;
+  button_click_count: number;
+  copy_count: number;
+  form_submit_count: number;
+  input_change_count: number;
   event_count: number;
 }[];
 
 export async function getAdminServiceEventCount(
   req: FastifyRequest<{
     Querystring: {
-      startDate?: string;
-      endDate?: string;
-      timeZone?: string;
+      start_date?: string;
+      end_date?: string;
+      time_zone?: string;
     };
   }>,
   res: FastifyReply
 ) {
-  const isAdmin = await getIsUserAdmin(req);
-
-  if (!isAdmin) {
-    return res.status(401).send({ error: "Unauthorized" });
-  }
-
-  const { startDate, endDate, timeZone = "UTC" } = req.query;
+  const { start_date, end_date, time_zone = "UTC" } = req.query;
 
   try {
     // Build time filter for the query
@@ -36,24 +35,24 @@ export async function getAdminServiceEventCount(
     let fillFromDate = "";
     let fillToDate = "";
 
-    if (startDate && endDate) {
+    if (start_date && end_date) {
       timeFilter = `AND event_hour >= toTimeZone(
-        toStartOfDay(toDateTime(${SqlString.escape(startDate)}, ${SqlString.escape(timeZone)})),
+        toStartOfDay(toDateTime(${SqlString.escape(start_date)}, ${SqlString.escape(time_zone)})),
         'UTC'
       )
       AND event_hour < if(
-        toDate(${SqlString.escape(endDate)}) = toDate(now(), ${SqlString.escape(timeZone)}),
+        toDate(${SqlString.escape(end_date)}) = toDate(now(), ${SqlString.escape(time_zone)}),
         now(),
         toTimeZone(
-          toStartOfDay(toDateTime(${SqlString.escape(endDate)}, ${SqlString.escape(timeZone)})) + INTERVAL 1 DAY,
+          toStartOfDay(toDateTime(${SqlString.escape(end_date)}, ${SqlString.escape(time_zone)})) + INTERVAL 1 DAY,
           'UTC'
         )
       )`;
 
       // Set up WITH FILL parameters - use UTC midnight boundaries
-      fillFromDate = `FROM toStartOfDay(toDateTime(${SqlString.escape(startDate)}))`;
+      fillFromDate = `FROM toStartOfDay(toDateTime(${SqlString.escape(start_date)}))`;
 
-      fillToDate = `TO toStartOfDay(toDateTime(${SqlString.escape(endDate)})) + INTERVAL 1 DAY`;
+      fillToDate = `TO toStartOfDay(toDateTime(${SqlString.escape(end_date)})) + INTERVAL 1 DAY`;
     } else {
       // Default to last 30 days if no date range provided
       timeFilter = "AND event_hour >= toStartOfDay(now()) - INTERVAL 30 DAY";
@@ -67,9 +66,15 @@ export async function getAdminServiceEventCount(
         countIf(type = 'pageview') as pageview_count,
         countIf(type = 'custom_event') as custom_event_count,
         countIf(type = 'performance') as performance_count,
+        countIf(type = 'outbound') as outbound_count,
+        countIf(type = 'error') as error_count,
+        countIf(type = 'button_click') as button_click_count,
+        countIf(type = 'copy') as copy_count,
+        countIf(type = 'form_submit') as form_submit_count,
+        countIf(type = 'input_change') as input_change_count,
         count() as event_count
       FROM events
-      WHERE type IN ('pageview', 'custom_event', 'performance')
+      WHERE type IN ('pageview', 'custom_event', 'performance', 'outbound', 'error', 'button_click', 'copy', 'form_submit', 'input_change')
         ${timeFilter.replace(/event_hour/g, "timestamp")}
       GROUP BY event_date
       ORDER BY event_date

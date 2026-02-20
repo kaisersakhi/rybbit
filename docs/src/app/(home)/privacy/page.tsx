@@ -1,7 +1,15 @@
-export const metadata = {
+import { createMetadata, createOGImageUrl } from "@/lib/metadata";
+
+export const metadata = createMetadata({
   title: "Privacy Policy",
   description: "Rybbit privacy policy - how we protect your data",
-};
+  openGraph: {
+    images: [createOGImageUrl("Privacy Policy", "Rybbit privacy policy - how we protect your data")],
+  },
+  twitter: {
+    images: [createOGImageUrl("Privacy Policy", "Rybbit privacy policy - how we protect your data")],
+  },
+});
 
 export default function PrivacyPolicy() {
   return (
@@ -10,7 +18,7 @@ export default function PrivacyPolicy() {
 
       <div className="prose prose-invert max-w-none">
         <p className="text-lg">
-          Last updated: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+          Last updated: August 22, 2025
         </p>
 
         <h2 className="text-2xl font-semibold mt-8 mb-4">Overview</h2>
@@ -125,8 +133,8 @@ export default function PrivacyPolicy() {
         <h2 className="text-2xl font-semibold mt-8 mb-4">Contact Us</h2>
         <p>
           If you have questions about this privacy policy or Rybbit&apos;s data practices, please contact us at:
-          <a href="https://www.rybbit.io/contact" className="text-emerald-400 hover:text-emerald-300 ml-1">
-            hello@rybbit.io
+          <a href="https://www.rybbit.com/contact" className="text-emerald-400 hover:text-emerald-300 ml-1">
+            hello@rybbit.com
           </a>
         </p>
       </div>
